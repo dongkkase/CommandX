@@ -42,6 +42,10 @@ macOS에서 파일을 이동하려면 보통 복사한 뒤 `Option-Command-V`를
 
 `Esc`를 누르면 이동 대기를 취소할 수 있습니다. 다른 복사 동작으로 클립보드가 바뀐 경우에도 이전 파일이 잘못 이동하지 않도록 대기 상태가 자동으로 취소됩니다.
 
+잘라내기가 확인되면 Finder가 있는 화면 하단에 이동 대기 토스트가 표시됩니다. 파일명은 최대 3개까지 표시하며, 붙여넣기·취소·새 복사로 대기가 끝나면 닫힙니다. 토스트는 입력 포커스를 바꾸지 않습니다.
+
+KeyFlip처럼 Command·Option 키를 바꾸는 앱과 함께 사용할 때도 변환된 단축키를 기준으로 동작합니다. 파일 복사를 확인하지 못하면 기존 텍스트가 `.textClipping` 파일로 붙여넣어지지 않도록 `Command-V`를 차단합니다. 이때 파일을 다시 선택해 `Command-X`를 누르거나 `Esc`로 취소하세요.
+
 ## 이런 분에게 잘 맞습니다
 
 - Windows에서 Mac으로 옮겨와 파일 잘라내기 단축키가 아쉬운 분
@@ -99,6 +103,7 @@ CommandX는 Finder의 단축키를 감지하고 Finder에 이동 명령을 전�
 
 - 계정, 광고, 분석 도구 또는 앱 자체의 네트워크 전송 기능이 없습니다.
 - 파일명, 파일 경로, 클립보드 내용 및 키 입력을 디스크에 저장하거나 외부로 전송하지 않습니다.
+- 확인된 파일 복사에서 이름을 읽어 이동 대기 토스트에 표시하는 동안만 메모리에 보관합니다.
 - Finder가 전면에 있고 텍스트를 편집하지 않을 때만 파일 이동 단축키를 변환합니다.
 - 파일명 변경 또는 Finder 검색 입력 중에는 원래 텍스트 잘라내기가 동작합니다.
 - 외장 디스크, 네트워크 볼륨 또는 클라우드 간 이동은 Finder가 처리하므로 시간이 걸리거나 Finder 오류가 나타날 수 있습니다.
@@ -119,6 +124,8 @@ CommandX는 Finder의 단축키를 감지하고 Finder에 이동 명령을 전�
 CommandX is a lightweight macOS 13+ menu bar app that brings the familiar `Command-X`, `Command-V` file-moving flow to Finder. Cutting does not delete or move anything immediately. When you paste, CommandX asks Finder to perform its native move operation, so Finder continues to handle progress, name conflicts, external drives, cloud files, and Undo.
 
 CommandX only handles file shortcuts when Finder is active and leaves normal text cutting intact while renaming files or typing in Finder search. You can cancel a pending move with `Esc`, launch the app at login, hide its menu bar icon, and enable reliable handling that waits for Finder to confirm the copy operation.
+
+A pending-move toast shows up to three file names without taking keyboard focus. Names are kept only in memory while the move is pending. CommandX handles shortcuts after Command/Option remapping by apps such as KeyFlip. If a file copy cannot be verified, it blocks `Command-V` to avoid pasting stale text as a `.textClipping` file; select the files and press `Command-X` again, or press `Esc` to cancel.
 
 Download `CommandX-<version>-macOS.zip` from the [latest Release](https://github.com/dongkkase/CommandX/releases/latest), extract it, move `CommandX.app` to `/Applications`, and grant the requested Accessibility and shortcut delivery permissions.
 
